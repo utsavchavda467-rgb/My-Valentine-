@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pink: #ffafbd;
+            --dark-pink: #ff4b2b;
+            --bg: #fff0f3;
+            --heart-red: #ff4d6d;
+            --heart-orange: #ff9e00;
+            --heart-yellow: #ffea00;
+            --heart-purple: #9d4edd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .hidden { display: none; }
+        h1, h2 { color: var(--dark-pink); margin-top: 10px; }
+        p { color: #555; line-height: 1.6; }
+        button {
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        button:hover { transform: scale(1.05); }
+        
+        .heart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .heart-btn {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .heart-btn:active { transform: scale(0.9); }
+        .red { background-color: var(--heart-red); }
+        .orange { background-color: var(--heart-orange); }
+        .yellow { background-color: var(--heart-yellow); color: #333; }
+        .purple { background-color: var(--heart-purple); }
+
+        .gallery {
+            position: relative;
+            height: 400px;
+            cursor: pointer;
+        }
+        .gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .gallery img.active { display: block; animation: zoomIn 0.5s ease; }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .final-para {
+            text-align: left;
+            font-size: 0.95rem;
+            background: #fffafa;
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 5px solid var(--dark-pink);
+            max-height: 250px;
+            overflow-y: auto;
+            line-height: 1.5;
+        }
+        #noBtn { position: absolute; transition: 0.2s; z-index: 10; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/ngr99j.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="step1" class="card">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v6aOebdEG8wS6RrqZU/giphy.gif" width="150">
+        <h1>Hey Cutiepie!</h1>
+        <p>I made something special just for you. Ready?</p>
+        <button onclick="startExperience()">Open it ✨</button>
+    </div>
+
+    <div id="step2" class="card hidden">
+        <h2>Why You?</h2>
+        <p>Tap each heart to see...</p>
+        <div class="heart-grid">
+            <div class="heart-btn red" onclick="this.innerHTML='YOU ARE THE ONLY ONE WHO MAKES ME SMILE'">❤️</div>
+            <div class="heart-btn orange" onclick="this.innerHTML='I TRULY LOVE BEING WITH U'">🧡</div>
+            <div class="heart-btn yellow" onclick="this.innerHTML='U ARE THE MOST PRECIOUS AND BEST ONE I GOT'">💛</div>
+            <div class="heart-btn purple" onclick="this.innerHTML='U MATTER TO ME AND MEAN A LOT TO ME ASWELL'">💜</div>
+        </div>
+        <button onclick="nextStep(3)">Continue →</button>
+    </div>
+
+    <div id="step3" class="card hidden">
+        <h2>Memories</h2>
+        <p>Tap the photo to see more!</p>
+        <div class="gallery" onclick="nextPhoto()">
+            <img src="https://image2url.com/r2/default/images/1771004656195-41c88d5c-6392-43cf-b81f-398a11cff6d9.jpg" class="active">
+            <img src="https://image2url.com/r2/default/images/1771004701568-d891366b-dd64-49c7-99bd-747da87edf1c.jpg">
+            <img src="https://image2url.com/r2/default/images/1771004725511-8e5aadc7-d0a8-4f29-b72d-b68aa93cf71d.jpg">
+        </div>
+        <button onclick="nextStep(4)">Continue →</button>
+    </div>
+
+    <div id="step4" class="card hidden">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6Znd6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L4H9UvLpC2CqG0M1C8/giphy.gif" width="100">
+        <h2>Will you be my Valentine?</h2>
+        <div style="height: 100px; position: relative; margin-top: 20px;">
+            <button onclick="celebrate()">YES!</button>
+            <button id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">No thanks</button>
+        </div>
+    </div>
+
+    <div id="step5" class="card hidden">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3NjcXNqcXNqcXNqcXNqcXNqcXNqcXNqcXNqcXNqcXNqcXNqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/1uY6pCiAlYitW/giphy.gif" width="120">
+        <h2>Happy Valentine's Day!</h2>
+        <div class="final-para">
+            I feel incredibly blessed to have a girlfriend who is so caring, loving, and truly honest 💖. Your kindness shows in everything you do, from the smallest gestures to the biggest moments 🌸. 
+            <br><br>
+            You always listen, support me, and make me feel valued and understood 😊. Being with you has taught me what genuine love really means, and I’m thankful for you every single day 💫. 
+            <br><br>
+            On this Valentine’s Day 💌, I just want to remind you how special you are to me and how much happiness you bring into my life 🥰. 
+            <br><br>
+            <strong>I love you ❤️✨</strong>
+        </div>
+    </div>
+
+    <script>
+        let currentPhoto = 0;
+        const music = document.getElementById('bgMusic');
+
+        function startExperience() {
+            music.play().catch(e => console.log("Audio play failed:", e));
+            nextStep(2);
+        }
+
+        function nextStep(step) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+        }
+
+        function nextPhoto() {
+            const photos = document.querySelectorAll('.gallery img');
+            photos[currentPhoto].classList.remove('active');
+            currentPhoto = (currentPhoto + 1) % photos.length;
+            photos[currentPhoto].classList.add('active');
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 150);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            // Explode hearts/confetti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff4d6d', '#ffafbd', '#ff4b2b']
+            });
+            // Final slide
+            setTimeout(() => nextStep(5), 500);
+        }
+    </script>
+</body>
+</html>
